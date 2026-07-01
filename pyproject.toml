@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc-indexer"
+version = "0.1.0"
+description = "Document corpus indexing pipeline for Android architecture corpus."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "sentence-transformers>=2.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+doc-indexer = "doc_indexer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
